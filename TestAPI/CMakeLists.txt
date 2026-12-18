@@ -331,6 +331,17 @@ if(BUILD_TESTS)
     add_test(NAME ImageAnalysisTest COMMAND ImageAnalysisTest)
 endif()
 
+if(BUILD_TESTS)
+    add_executable(RotateAngleTest testRotateAngle.cpp)
+    target_link_libraries(RotateAngleTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET RotateAngleTest POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:RotateAngleTest>)
+    endif()
+    add_test(NAME RotateAngleTest COMMAND RotateAngleTest)
+    set_tests_properties(RotateAngleTest PROPERTIES TIMEOUT 10)
+endif()
+
 if(BUILD_TESTS AND BUILD_LIBTIFF)
     add_executable(UnicodeMultiPageTest testUnicodeMultiPage.cpp)
     target_link_libraries(UnicodeMultiPageTest PRIVATE FreeImage)
