@@ -1236,7 +1236,7 @@ Load(FreeImageIO *io, fi_handle handle, int page, int flags, void *data) {
 			else if ((opcode >= 0xb0 && opcode <= 0xcf) || (opcode >= 0x8000 && opcode <= 0x80ff)) {
 				// just a reserved opcode, no data
 			}
-			else if ((opcode >= 0xd0 && opcode <= 0xfe) || opcode >= 8100) {
+			else if ((opcode >= 0xd0 && opcode <= 0xfe) || opcode >= 0x8100) {
 				// reserved
 				LONG len = Read32( io, handle );
 				io->seek_proc(handle, len, SEEK_CUR);
