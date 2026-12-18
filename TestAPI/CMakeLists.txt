@@ -203,6 +203,19 @@ if(BUILD_TESTS AND BUILD_LIBOPENJPEG)
     set_tests_properties(J2KCallbacksTest PROPERTIES TIMEOUT 30)
 endif()
 
+if(BUILD_TESTS AND BUILD_LIBRAWLITE)
+    add_executable(RawSeekTest testRawSeek.cpp)
+    target_link_libraries(RawSeekTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET RawSeekTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:RawSeekTest>
+            VERBATIM)
+    endif()
+    add_test(NAME RawSeekTest COMMAND RawSeekTest)
+    set_tests_properties(RawSeekTest PROPERTIES TIMEOUT 10)
+endif()
+
 if(BUILD_TESTS AND BUILD_JXR)
     add_executable(JxrMetadataCountTest testJxrMetadataCount.cpp)
     target_link_libraries(JxrMetadataCountTest PRIVATE FreeImage)
