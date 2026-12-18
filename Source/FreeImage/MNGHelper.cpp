@@ -316,7 +316,8 @@ mng_CountPNGChunks(FreeImageIO *io, fi_handle handle, long inPos, unsigned *m_To
 			// go to next chunk
 			mPos = io->tell_proc(handle);
 			// 4 = size of the CRC
-			if(mPos + (long)mLength + 4 > mLOF) {
+			// (mLength is unsigned: do not convert it to long, which may be a 32-bit type)
+			if((mLOF - mPos < 4) || ((UINT64)mLength > (UINT64)(mLOF - mPos - 4))) {
 				throw(1);
 			}
 			io->seek_proc(handle, mLength + 4, SEEK_CUR);

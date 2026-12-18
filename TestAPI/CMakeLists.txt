@@ -112,6 +112,17 @@ if (BUILD_TESTS)
     add_test(NAME GifPlaybackBoundsTest COMMAND GifPlaybackBoundsTest)
     set_tests_properties(GifPlaybackBoundsTest PROPERTIES TIMEOUT 10)
 
+    add_executable(MngChunkLengthTest testMngChunkLength.cpp)
+    target_link_libraries(MngChunkLengthTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET MngChunkLengthTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:MngChunkLengthTest>
+            VERBATIM)
+    endif()
+    add_test(NAME MngChunkLengthTest COMMAND MngChunkLengthTest)
+    set_tests_properties(MngChunkLengthTest PROPERTIES TIMEOUT 10)
+
     add_executable(RasWordLoopTest testRasWordLoop.cpp)
     target_link_libraries(RasWordLoopTest PRIVATE FreeImage)
     if(WIN32 AND NOT FREEIMAGE_STATIC)
