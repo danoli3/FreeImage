@@ -1250,8 +1250,9 @@ Load(FreeImageIO *io, fi_handle handle, int page, int flags, void *data) {
 				throw outputMessage;
 			}
 
-			if(currentPos == io->tell_proc(handle)) {
+			if(io->tell_proc(handle) <= currentPos) {
 				// we probaly reached the end of file as we can no longer move forward ... 
+				// (or a negative length moved us backward, which could loop forever)
 				throw "Invalid PICT file";
 			}
 		}

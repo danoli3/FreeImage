@@ -156,6 +156,17 @@ if (BUILD_TESTS)
     add_test(NAME PictTruncatedTest COMMAND PictTruncatedTest)
     set_tests_properties(PictTruncatedTest PROPERTIES TIMEOUT 5)
 
+    add_executable(PictNegativeLengthTest testPictNegativeLength.cpp)
+    target_link_libraries(PictNegativeLengthTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET PictNegativeLengthTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:PictNegativeLengthTest>
+            VERBATIM)
+    endif()
+    add_test(NAME PictNegativeLengthTest COMMAND PictNegativeLengthTest)
+    set_tests_properties(PictNegativeLengthTest PROPERTIES TIMEOUT 10)
+
     add_executable(MemWritePositionTest testMemWritePosition.cpp)
     target_link_libraries(MemWritePositionTest PRIVATE FreeImage)
     if(WIN32 AND NOT FREEIMAGE_STATIC)
