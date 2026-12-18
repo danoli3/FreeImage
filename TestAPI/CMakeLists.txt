@@ -188,6 +188,17 @@ if (BUILD_TESTS)
     endif()
     add_test(NAME LimitedStreamTest COMMAND LimitedStreamTest)
     set_tests_properties(LimitedStreamTest PROPERTIES TIMEOUT 10)
+
+    add_executable(MngTruncatedTest testMngTruncated.cpp)
+    target_link_libraries(MngTruncatedTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET MngTruncatedTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:MngTruncatedTest>
+            VERBATIM)
+    endif()
+    add_test(NAME MngTruncatedTest COMMAND MngTruncatedTest)
+    set_tests_properties(MngTruncatedTest PROPERTIES TIMEOUT 10)
 endif ()
 
 if(BUILD_TESTS AND BUILD_LIBOPENJPEG)
