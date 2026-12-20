@@ -145,6 +145,17 @@ if (BUILD_TESTS)
     add_test(NAME WbmpTruncatedTest COMMAND WbmpTruncatedTest)
     set_tests_properties(WbmpTruncatedTest PROPERTIES TIMEOUT 5)
 
+    add_executable(PictReservedOpcodeTest testPictReservedOpcode.cpp)
+    target_link_libraries(PictReservedOpcodeTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET PictReservedOpcodeTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:PictReservedOpcodeTest>
+            VERBATIM)
+    endif()
+    add_test(NAME PictReservedOpcodeTest COMMAND PictReservedOpcodeTest)
+    set_tests_properties(PictReservedOpcodeTest PROPERTIES TIMEOUT 5)
+
     add_executable(PictTruncatedTest testPictTruncated.cpp)
     target_link_libraries(PictTruncatedTest PRIVATE FreeImage)
     if(WIN32 AND NOT FREEIMAGE_STATIC)
