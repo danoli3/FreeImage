@@ -177,6 +177,17 @@ if (BUILD_TESTS)
     endif()
     add_test(NAME BmpRleCursorTest COMMAND BmpRleCursorTest)
     set_tests_properties(BmpRleCursorTest PROPERTIES TIMEOUT 60)
+
+    add_executable(LimitedStreamTest testLimitedStream.cpp)
+    target_link_libraries(LimitedStreamTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET LimitedStreamTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:LimitedStreamTest>
+            VERBATIM)
+    endif()
+    add_test(NAME LimitedStreamTest COMMAND LimitedStreamTest)
+    set_tests_properties(LimitedStreamTest PROPERTIES TIMEOUT 10)
 endif ()
 
 if(BUILD_TESTS AND BUILD_LIBOPENJPEG)
@@ -190,6 +201,19 @@ if(BUILD_TESTS AND BUILD_LIBOPENJPEG)
     endif()
     add_test(NAME J2KCallbacksTest COMMAND J2KCallbacksTest)
     set_tests_properties(J2KCallbacksTest PROPERTIES TIMEOUT 30)
+endif()
+
+if(BUILD_TESTS AND BUILD_LIBRAWLITE)
+    add_executable(RawSeekTest testRawSeek.cpp)
+    target_link_libraries(RawSeekTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET RawSeekTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:RawSeekTest>
+            VERBATIM)
+    endif()
+    add_test(NAME RawSeekTest COMMAND RawSeekTest)
+    set_tests_properties(RawSeekTest PROPERTIES TIMEOUT 10)
 endif()
 
 if(BUILD_TESTS AND BUILD_JXR)

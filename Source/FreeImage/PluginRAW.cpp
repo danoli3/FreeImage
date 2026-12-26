@@ -84,6 +84,10 @@ public:
 	}
 
     int seek(INT64 offset, int origin) { 
+		// do not truncate offsets that do not fit in a long (e.g. on Windows)
+		if((offset < LONG_MIN) || (offset > LONG_MAX)) {
+			return -1;
+		}
 		return _io->seek_proc(_handle, (long)offset, origin);
 	}
 
