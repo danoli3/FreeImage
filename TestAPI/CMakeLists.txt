@@ -112,6 +112,17 @@ if (BUILD_TESTS)
     add_test(NAME GifPlaybackBoundsTest COMMAND GifPlaybackBoundsTest)
     set_tests_properties(GifPlaybackBoundsTest PROPERTIES TIMEOUT 10)
 
+    add_executable(MngChunkLengthTest testMngChunkLength.cpp)
+    target_link_libraries(MngChunkLengthTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET MngChunkLengthTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:MngChunkLengthTest>
+            VERBATIM)
+    endif()
+    add_test(NAME MngChunkLengthTest COMMAND MngChunkLengthTest)
+    set_tests_properties(MngChunkLengthTest PROPERTIES TIMEOUT 10)
+
     add_executable(RasWordLoopTest testRasWordLoop.cpp)
     target_link_libraries(RasWordLoopTest PRIVATE FreeImage)
     if(WIN32 AND NOT FREEIMAGE_STATIC)
@@ -177,6 +188,17 @@ if (BUILD_TESTS)
     endif()
     add_test(NAME BmpRleCursorTest COMMAND BmpRleCursorTest)
     set_tests_properties(BmpRleCursorTest PROPERTIES TIMEOUT 60)
+
+    add_executable(LimitedStreamTest testLimitedStream.cpp)
+    target_link_libraries(LimitedStreamTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET LimitedStreamTest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:LimitedStreamTest>
+            VERBATIM)
+    endif()
+    add_test(NAME LimitedStreamTest COMMAND LimitedStreamTest)
+    set_tests_properties(LimitedStreamTest PROPERTIES TIMEOUT 10)
 endif ()
 
 if(BUILD_TESTS AND BUILD_LIBOPENJPEG)
