@@ -287,6 +287,17 @@ if(BUILD_TESTS)
     add_test(NAME DoubleRGBFTest COMMAND DoubleRGBFTest)
 endif()
 
+if(BUILD_TESTS)
+    add_executable(NNQuantizeTest testNNQuantize.cpp)
+    target_link_libraries(NNQuantizeTest PRIVATE FreeImage)
+    if(WIN32 AND NOT FREEIMAGE_STATIC)
+        add_custom_command(TARGET NNQuantizeTest POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:FreeImage> $<TARGET_FILE_DIR:NNQuantizeTest>)
+    endif()
+    add_test(NAME NNQuantizeTest COMMAND NNQuantizeTest)
+    set_tests_properties(NNQuantizeTest PROPERTIES TIMEOUT 30)
+endif()
+
 if(BUILD_TESTS AND BUILD_LIBHEIF)
     add_test(NAME HeifEncodingTest COMMAND HeifCodecTest --encode)
     set_tests_properties(HeifEncodingTest PROPERTIES TIMEOUT 120 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/heif")
